@@ -1,4 +1,4 @@
-# pd-eeg-corssite
+# Cross-cohort resting EEG markers of Parkinson's disease
 
 Analysis code for **"Resting EEG slowing in Parkinson's disease replicates across independent cohorts"** (Hasib, manuscript in preparation for *npj Parkinson's Disease*).
 
