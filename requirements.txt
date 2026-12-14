@@ -1,0 +1,13 @@
+# Tested with Python 3.10 on Windows 10/11
+mne>=1.12
+numpy
+scipy
+pandas
+matplotlib
+statsmodels
+scikit-learn
+joblib
+fooof==1.1.*      # spectral parameterisation (FOOOF 1.1)
+eeglabio          # reading EEGLAB .set/.fdt files (New Mexico)
+python-picard     # optional
+jupyter

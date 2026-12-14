@@ -1,0 +1,25 @@
+# data and results are never committed
+*.set
+*.fdt
+*.bdf
+*.edf
+*.vhdr
+*.vmrk
+*.eeg
+*.pkl
+cache/
+pd_crosssite/
+pd_crosssite_followup/
+results/
+# notebooks / python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+.DS_Store
