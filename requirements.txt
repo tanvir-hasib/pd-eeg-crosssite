@@ -9,5 +9,7 @@ scikit-learn
 joblib
 fooof==1.1.*      # spectral parameterisation (FOOOF 1.1)
 eeglabio          # reading EEGLAB .set/.fdt files (New Mexico)
-python-picard     # optional
+python-picard     # ICA (revision notebooks)
+mne-icalabel      # ICLabel component classification (revision notebooks)
+onnxruntime       # backend for mne-icalabel
 jupyter
