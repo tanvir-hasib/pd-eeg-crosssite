@@ -35,6 +35,12 @@ notebooks/
                               # adjusted for them, aperiodic exponent vs theta with and without
                               # ICA, cognition after ICA, calibration-slope bootstrap CIs,
                               # clinical variables in the datasets (Supplementary Tables S13-S15)
+  pd_revision3_analyses.ipynb # revision 3: cohort weights and leave-one-out, common-channel average
+                              # reference and current source density (CSD), alpha-frequency
+                              # reliability (2-s vs 4-s ICC, Bland-Altman), Firth regression for
+                              # alpha-peak absence, literature-only classifier, site information
+                              # under each reference, spectra and calibration figures, package
+                              # versions (Supplementary Tables S16-S21, Figs S2-S3)
 scripts/
   make_manuscript_figures.py  # Figures 1-3 and Supplementary Fig. S1 from saved results
 data/
@@ -55,11 +61,11 @@ pip install -r requirements.txt
    - Set the same two paths and run all cells.
    - It needs no EEG reprocessing: it reads the saved features and cached spectra.
    - It writes `reviewer_checks/reviewer_checks.txt`.
-3. **`notebooks/pd_revision_analyses.ipynb`** and **`notebooks/pd_revision2_analyses.ipynb`**
-   - Run after the paper notebook, with the same two paths.
-   - Both re-run preprocessing with ICA, so each takes about 30 min with 4 jobs; results are cached per recording in `OUT_ROOT/pd_revision/` and `OUT_ROOT/pd_revision2/`.
+3. **`notebooks/pd_revision_analyses.ipynb`**, **`notebooks/pd_revision2_analyses.ipynb`** and **`notebooks/pd_revision3_analyses.ipynb`**
+   - Run in that order after the paper notebook, with the same two paths.
+   - The first two re-run preprocessing with ICA (about 30 min each with 4 jobs); the third has no ICA (about 10-25 min). Results are cached per recording in `OUT_ROOT/pd_revision/`, `OUT_ROOT/pd_revision2/` and `OUT_ROOT/pd_revision3/`.
    - They need `mne-icalabel`, `onnxruntime` and `python-picard` (in `requirements.txt`).
-   - They write `revision_results.txt` and `revision2_results.txt`, which hold the numbers in the revised text and Supplementary Tables S7-S15.
+   - They write `revision_results.txt`, `revision2_results.txt` and `revision3_results.txt`, which hold the numbers in the revised text and Supplementary Tables S7-S21. The third also writes Supplementary Figs S2 and S3 (`figS2_spectra.pdf`, `figS3_calibration.pdf`).
 4. **`scripts/make_manuscript_figures.py`** (optional)
    - Run it to redraw the figures without rerunning the notebooks: `python scripts/make_manuscript_figures.py "<OUT_ROOT>" "<DATA_ROOT>"`.
 
@@ -68,7 +74,7 @@ Outputs are written as CSV tables and vector PDF figures to `OUT_ROOT/pd_crosssi
 ## Pipeline summary
 
 - **Preprocessing:** MNE-Python. The data are notch filtered at 60/120 Hz, band-pass filtered at 1–45 Hz and resampled to 250 Hz. Bad channels are interpolated, the data are re-referenced to the common average, and 2-s epochs are rejected by a robust peak-to-peak criterion.
-- **Sensitivity preprocessing (revisions):** ICA (Picard) with ICLabel removal of eye, muscle, heart, line-noise and channel-noise components (probability ≥ 0.7); 4-s epochs; residual-artefact indices (Fp1/Fp2 1–4 Hz power, 30–40 Hz power over all channels and T7/T8).
+- **Sensitivity preprocessing (revisions):** ICA (Picard) with ICLabel removal of eye, muscle, heart, line-noise and channel-noise components (probability ≥ 0.7); 4-s epochs; residual-artefact indices (Fp1/Fp2 1–4 Hz power, 30–40 Hz power over all channels and T7/T8); average reference recomputed from the 31 channels common to all montages; current source density (spherical splines, MNE defaults) on all or on the common channels.
 - **Spectra:** Welch spectra are averaged over frontal, central and posterior regions. Features are:
   - relative band power and slowing ratios
   - robust aperiodic fits (3–40 Hz, 20–40 Hz, and 3–40 Hz with 4–13 Hz removed)
@@ -87,3 +93,7 @@ If you use this code, please cite the paper (citation to be added on publication
 ## License
 
 MIT (see `LICENSE`).
+
+## Software environment
+
+The results in the manuscript were produced with Python 3.10.11, MNE-Python 1.12.1, NumPy 2.2.6, SciPy 1.15.3, pandas 2.3.3, scikit-learn 1.7.2, statsmodels 0.15.0, FOOOF 1.1.1, mne-icalabel 0.10.0, python-picard 0.8.2, onnxruntime 1.23.2 and Matplotlib 3.10.9 (Windows). `pd_revision3_analyses.ipynb` prints the versions installed on your machine.
