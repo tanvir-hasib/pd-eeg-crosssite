@@ -1,6 +1,6 @@
 # Cross-cohort resting EEG markers of Parkinson's disease
 
-Analysis code for **"Resting EEG slowing in Parkinson's disease is consistent across three public cohorts"** (Hasib, manuscript under revision at *npj Parkinson's Disease*).
+Analysis code for **"Resting EEG slowing in Parkinson's disease is consistent across three public cohorts"** (Hasib, manuscript under preparation).
 
 The same preprocessing and feature pipeline is applied, unchanged, to three public resting-state EEG cohorts of Parkinson's disease (PD). Group differences are pooled by random-effects meta-analysis, and classifiers are tested on a cohort they were not trained on.
 
